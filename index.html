@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy 6 Months Soham 💖</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 550vh;
+      background: linear-gradient(135deg, #ffd6e8, #ffffff);
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+    }
+
+    section {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 3.2rem;
+      color: #ff4d88;
+      text-shadow: 0 0 12px white;
+      animation: puff 2s infinite alternate;
+    }
+
+    p {
+      font-size: 1.6rem;
+      color: #ff7aa8;
+      margin-top: 20px;
+      text-shadow: 0 0 8px white;
+    }
+
+    @keyframes puff {
+      from { transform: scale(1); }
+      to { transform: scale(1.06); }
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: fixed;
+      bottom: -40px;
+      font-size: 22px;
+      animation: floatUp 8s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      to {
+        transform: translateY(-120vh) scale(1.4);
+        opacity: 0;
+      }
+    }
+
+    /* Heartbeat */
+    .heartbeat {
+      animation: heartbeat 1.3s infinite;
+    }
+
+    @keyframes heartbeat {
+      0% { transform: scale(1); }
+      25% { transform: scale(1.15); }
+      50% { transform: scale(1); }
+      75% { transform: scale(1.15); }
+      100% { transform: scale(1); }
+    }
+
+    /* Confetti hearts */
+    .confetti {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      font-size: 24px;
+      animation: explode 2s ease-out forwards;
+    }
+
+    @keyframes explode {
+      from { transform: translate(0,0); opacity: 1; }
+      to {
+        transform: translate(var(--x), var(--y));
+        opacity: 0;
+      }
+    }
+
+    /* Private message box */
+    #privateMessage {
+      display: none;
+      margin-top: 30px;
+      max-width: 600px;
+      background: rgba(255,255,255,0.8);
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(255,105,180,0.3);
+      color: #ff4d88;
+      font-size: 1.2rem;
+      line-height: 1.6;
+    }
+
+    .signature {
+      position: absolute;
+      bottom: 20px;
+      font-size: 0.9rem;
+      color: #ff9fbe;
+      opacity: 0.7;
+      font-style: italic;
+    }
+
+    /* Audio overlay */
+    #audioOverlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(255,214,232,0.96);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      text-align: center;
+    }
+
+    #audioOverlay button {
+      margin-top: 25px;
+      padding: 14px 34px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 30px;
+      background: #ff4d88;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 0 18px rgba(255,77,136,0.4);
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- AUDIO OVERLAY -->
+<div id="audioOverlay">
+  <h1>Tap to feel the love 💖</h1>
+  <p>(music & surprises inside 🤍)</p>
+  <button onclick="startLove()">Start 💕</button>
+</div>
+
+<!-- AUDIO -->
+<audio id="bgMusic" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3">
+</audio>
+
+<audio id="kissSound">
+  <source src="https://www.soundjay.com/human/kiss-1.mp3">
+</audio>
+
+<!-- PAGE 1 -->
+<section>
+  <h1>Happy 6 Months Soham 💕</h1>
+  <p>Every moment with you feels like magic 🤍</p>
+</section>
+
+<!-- PAGE 2 -->
+<section>
+  <h1 id="daysCount">💖</h1>
+  <p>Days of falling deeper for you, Soham</p>
+</section>
+
+<!-- PAGE 3 -->
+<section>
+  <h1>Falling in love with you 💞</h1>
+  <p>Again. Every single day. Forever 🤍</p>
+</section>
+
+<!-- PAGE 4 -->
+<section>
+  <h1>Right now ⏰</h1>
+  <p id="clock"></p>
+  <p>And I still choose you, Soham 🤍</p>
+</section>
+
+<!-- FINAL PAGE -->
+<section id="final">
+  <h1 class="heartbeat">I LOVE YOU SOHAM 💖</h1>
+  <p>Happy 6 months to us, my forever 🤍</p>
+
+  <div id="privateMessage">
+    <strong>Tublu 🤍</strong><br><br>
+    I love you so much.  
+    I want to spend my entire life with you, and I’m so grateful to have you in my life.
+    <br><br>
+    Please come to me as soon as you can.
+    <br><br>
+    Sending you lots of hugs and kisses 💋🤍
+    <br><br>
+    <em>— Ananya</em>
+  </div>
+
+  <div class="signature">— Ananya 🤍</div>
+</section>
+
+<script>
+  function startLove() {
+    document.getElementById("bgMusic").play();
+    document.getElementById("audioOverlay").style.display = "none";
+  }
+
+  // Days calculation
+  const start = new Date("2025-08-04");
+  const end = new Date("2026-02-04");
+  document.getElementById("daysCount").innerText =
+    Math.ceil((end - start) / 86400000) + " Days 💗";
+
+  // Clock
+  setInterval(() => {
+    document.getElementById("clock").innerText =
+      new Date().toLocaleTimeString();
+  }, 1000);
+
+  // Floating hearts
+  setInterval(() => {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerText = "💗";
+    h.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 8000);
+  }, 400);
+
+  // Final effects
+  let triggered = false;
+  window.addEventListener("scroll", () => {
+    const final = document.getElementById("final");
+    if (final.getBoundingClientRect().top < window.innerHeight && !triggered) {
+      triggered = true;
+
+      // Confetti
+      for (let i = 0; i < 30; i++) {
+        const c = document.createElement("div");
+        c.className = "confetti";
+        c.innerText = "💖";
+        c.style.setProperty("--x", (Math.random() * 400 - 200) + "px");
+        c.style.setProperty("--y", (Math.random() * 400 - 200) + "px");
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 2000);
+      }
+
+      // Show message + kiss sound
+      setTimeout(() => {
+        document.getElementById("privateMessage").style.display = "block";
+        document.getElementById("kissSound").play();
+      }, 1200);
+    }
+  });
+</script>
+
+</body>
+</html>
